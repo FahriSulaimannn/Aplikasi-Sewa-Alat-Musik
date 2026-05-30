@@ -1,8 +1,6 @@
-import os
-from pelanggan import *
-
-def clear_screen():
-    os.system('cls' if os.name == 'nt' else 'clear')
+from UI.clear_screen import clear_screen
+from UI.pelanggan_ui import menu_kelola_pelanggan
+from Fungsi.pelanggan import *
 
 def main_menu():
     while True:
@@ -89,35 +87,6 @@ def menu_master_data():
             break
         else:
             input("\n❌ Pilihan tidak valid! Tekan Enter...")
-
-def menu_kelola_pelanggan():
-    while True:
-        clear_screen()
-        print("=" * 60)
-        print(" " * 18 + "KELOLA PELANGGAN")
-        print("=" * 60)
-        print("\n  [1] Tampilkan Semua Pelanggan")
-        print("  [2] Cari Pelanggan")
-        print("  [3] Tambah Pelanggan Baru")
-        print("  [4] Edit Pelanggan")
-        print("  [5] Hapus Pelanggan")
-        print("  [0] Kembali")
-        print("=" * 60)
-        
-        pilihan = input("\nPilih [0-5]: ").strip()
-        
-        if pilihan == '1':
-            tampilkan_semua_pelanggan()
-        elif pilihan == '2':
-            cari_pelanggan_menu()
-        elif pilihan == '3':
-            tambah_pelanggan()
-        elif pilihan == '4':
-            edit_pelanggan_menu()
-        elif pilihan == '5':
-            hapus_pelanggan_menu()
-        elif pilihan == '0':
-            break
 
 def menu_kelola_alat():
     while True:
