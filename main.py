@@ -1,5 +1,6 @@
 from UI.clear_screen import clear_screen
 from UI.pelanggan_ui import menu_kelola_pelanggan
+from UI.alat_musik_ui import menu_kelola_alat
 from Fungsi.pelanggan import *
 
 def main_menu():
@@ -87,37 +88,5 @@ def menu_master_data():
             break
         else:
             input("\n❌ Pilihan tidak valid! Tekan Enter...")
-
-def menu_kelola_alat():
-    while True:
-        clear_screen()
-        print("=" * 60)
-        print(" " * 18 + "KELOLA ALAT MUSIK")
-        print("=" * 60)
-        print("\n  [1] Tampilkan Semua Alat")
-        print("  [2] Tampilkan Alat Tersedia")
-        print("  [3] Tambah Alat Baru")
-        print("  [4] Edit Alat")
-        print("  [5] Hapus Alat")
-        print("  [6] Ubah Status Alat")
-        print("  [0] Kembali")
-        print("=" * 60)
-        
-        pilihan = input("\nPilih [0-6]: ").strip()
-        
-        if pilihan == '1':
-            tampilkan_semua_alat()
-        elif pilihan == '2':
-            tampilkan_alat_tersedia_menu()
-        elif pilihan == '3':
-            tambah_alat_menu()
-        elif pilihan == '4':
-            edit_alat_menu()
-        elif pilihan == '5':
-            hapus_alat_menu()
-        elif pilihan == '6':
-            ubah_status_alat_menu()
-        elif pilihan == '0':
-            break
 
 main_menu()

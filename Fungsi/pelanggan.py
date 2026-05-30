@@ -63,12 +63,9 @@ def edit_pelanggan(id_pelanggan, nama=None, alamat=None, no_telepon=None, email=
         update_fields.append("email = %s")
         params.append(email)
 
-    # ✅ Jika tidak ada field yang diubah, hentikan di sini
     if not update_fields:
         raise ValueError("Minimal satu field harus diisi untuk diupdate.")
 
-    params.append(id_pelanggan)
-    params.append(id_pelanggan)
     params.append(id_pelanggan)
 
     conn = get_db_connection()
@@ -77,13 +74,12 @@ def edit_pelanggan(id_pelanggan, nama=None, alamat=None, no_telepon=None, email=
 
     cursor = conn.cursor()
 
-    # ✅ Query dirakit dan dieksekusi
-    sql = f"UPDATE pelanggan SET {', '.join(update_fields)} WHERE id_pelanggan = %s OR nama = %s OR email = %s"
+    sql = f"UPDATE pelanggan SET {', '.join(update_fields)} WHERE id_pelanggan = %s"
 
     try:
         cursor.execute(sql, tuple(params))
         conn.commit()
-        return cursor.rowcount  # ← 0 jika ID tidak ditemukan, 1 jika berhasil
+        return cursor.rowcount 
     except Exception as e:
         conn.rollback()
         raise e

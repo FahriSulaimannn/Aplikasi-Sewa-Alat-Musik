@@ -131,7 +131,7 @@ def menu_edit_pelanggan():
 
         id_pelanggan = input("\nMasukkan ID pelanggan yang akan diedit: ").strip()
         if not id_pelanggan:
-            print("\n❌ ID tidak boleh kosong! Tekan Enter...")
+            print("\n❌ ID tidak boleh kosong!")
             lanjut = input("\nIngin mencoba lagi? (y/t): ").strip().lower()
             if lanjut != "y":
                 break
@@ -140,10 +140,10 @@ def menu_edit_pelanggan():
         # Cek dulu apakah ID ada
         hasil = get_pelanggan_exact(id_pelanggan)
         if hasil is None:
-            input("\n❌ Gagal terhubung ke database! Tekan Enter...")
+            print("\n❌ Gagal terhubung ke database! Tekan Enter...")
             return
         if not hasil:
-            input(f"\n❌ Pelanggan dengan ID '{id_pelanggan}' tidak ditemukan!")
+            print(f"\n❌ Pelanggan dengan ID '{id_pelanggan}' tidak ditemukan!")
             lanjut = input("\nIngin mencoba lagi? (y/t): ").strip().lower()
             if lanjut != "y":
                 break
@@ -165,22 +165,21 @@ def menu_edit_pelanggan():
             jumlah = edit_pelanggan(id_pelanggan, nama, alamat, no_telepon, email)
 
             if jumlah is None:
-                input("\n❌ Gagal terhubung ke database! Tekan Enter...")
+                print("\n❌ Gagal terhubung ke database!")
             elif jumlah == 0:
-                input("\n⚠️  Tidak ada data yang berubah. Tekan Enter...")
+                print("\n⚠️  Tidak ada data yang berubah.")
             else:
                 print(f"\n✅ Data pelanggan ID {id_pelanggan} berhasil diupdate!")
-                input("\nTekan Enter untuk kembali...")
 
         except ValueError as e:
             # Tidak ada field yang diisi
-            input(f"\n⚠️  {e} Tekan Enter...")
+            print(f"\n⚠️  {e}")
         except Exception as e:
             pesan = str(e).lower()
             if "duplicate" in pesan:
-                input("\n❌ Email sudah digunakan pelanggan lain! Tekan Enter...")
+                print("\n❌ Email sudah digunakan pelanggan lain!")
             else:
-                input(f"\n❌ Gagal mengupdate data: {e}\n")
+                print(f"\n❌ Gagal mengupdate data: {e}\n")
 
         lanjut = input("\nIngin edit pelanggan lagi? (y/t): ").strip().lower()
         if lanjut != "y":
