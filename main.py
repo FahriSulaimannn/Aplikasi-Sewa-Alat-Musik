@@ -1,6 +1,7 @@
 from UI.clear_screen import clear_screen
 from UI.pelanggan_ui import menu_kelola_pelanggan
 from UI.alat_musik_ui import menu_kelola_alat
+from UI.peminjaman_ui import peminjaman
 from Fungsi.pelanggan import *
 
 def main_menu():
@@ -56,7 +57,7 @@ def menu_transaksi():
         pilihan = input("\n👉 Pilih menu [0-2]: ").strip()
         
         if pilihan == "1":
-            sewa_baru_menu()
+            peminjaman()
         elif pilihan == "2":
             pengembalian_menu()
         elif pilihan == "0":
