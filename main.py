@@ -3,6 +3,7 @@ from UI.pelanggan_ui import menu_kelola_pelanggan
 from UI.alat_musik_ui import menu_kelola_alat
 from UI.peminjaman_ui import *
 from UI.laporan_ui import menu_laporan
+from UI.pengembalian_ui import menu_pengembalian
 from Fungsi.pelanggan import *
 
 def main_menu():
@@ -68,7 +69,7 @@ def menu_transaksi():
         elif pilihan == "3":
             batalkan_transaksi_menu()
         elif pilihan == "4":
-            pengembalian_menu()
+            menu_pengembalian()
         elif pilihan == "0":
             break
         else:
