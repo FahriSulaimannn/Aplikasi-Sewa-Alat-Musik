@@ -17,32 +17,6 @@ def _tampilkan_tabel_alat(hasil):
     print(tabulate(data_display, headers=HEADER_ALAT,
                    tablefmt="simple", maxcolwidths=25))
 
-def peminjaman():
-    while True:
-        clear_screen()
-        print("=" * 60)
-        print(" " * 20 + "MENU TRANSAKSI")
-        print("=" * 60)
-        print("\n  [1] Buat Transaksi Baru")
-        print("  [2] Tampilkan Semua Transaksi")
-        print("  [3] Batalkan Transaksi")
-        print("  [0] Kembali")
-        print("=" * 60)
-
-        pilihan = input("\nPilih [0-3]: ").strip()
-
-        if pilihan == "1":
-            buat_transaksi_menu()
-        elif pilihan == "2":
-            tampil_transaksi_menu()
-        elif pilihan == "3":
-            batalkan_transaksi_menu()
-        elif pilihan == "0":
-            break
-        else:
-            input("\n❌ Pilihan tidak valid! Tekan Enter...")
-
-
 # ══════════════════════════════════════════════════════════
 # FUNGSI UTAMA — semua data dikumpulkan dulu ke variabel,
 # database hanya disentuh SETELAH konfirmasi Y
@@ -260,9 +234,6 @@ def buat_transaksi_menu():
         )
         ubah_status(item['id_alat'], False)
         print(f"  ✅ {item['nama_alat']} → status: Tidak Tersedia")
-
-    # 4. Update total biaya ke header transaksi
-    update_total_transaksi(id_transaksi, total_harga)
 
     # ── Selesai ────────────────────────────────────────
     print()

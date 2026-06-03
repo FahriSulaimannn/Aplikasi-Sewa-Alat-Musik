@@ -92,29 +92,6 @@ def get_id_alat_by_transaksi(id_transaksi):
     conn.close()
     return hasil
 
-
-# ══════════════════════════════════════════════
-# FUNGSI 5 — Update total biaya transaksi
-# PERBAIKAN: fungsi ini sebelumnya tidak ada
-# ══════════════════════════════════════════════
-def update_total_transaksi(id_transaksi, total_biaya):
-    conn = get_db_connection()
-    if conn is None:
-        return None
-
-    cursor = conn.cursor()
-
-    sql = """
-        UPDATE transaksi
-        SET total_biaya = %s
-        WHERE id_transaksi = %s
-    """
-    cursor.execute(sql, (total_biaya, id_transaksi))
-    conn.commit()
-    cursor.close()
-    conn.close()
-
-
 # ══════════════════════════════════════════════
 # FUNGSI 6 — Batalkan transaksi
 # PERBAIKAN: nama kolom SQL diperbaiki

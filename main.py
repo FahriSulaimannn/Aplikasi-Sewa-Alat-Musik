@@ -1,7 +1,8 @@
 from UI.clear_screen import clear_screen
 from UI.pelanggan_ui import menu_kelola_pelanggan
 from UI.alat_musik_ui import menu_kelola_alat
-from UI.peminjaman_ui import peminjaman
+from UI.peminjaman_ui import *
+from UI.laporan_ui import menu_laporan
 from Fungsi.pelanggan import *
 
 def main_menu():
@@ -12,17 +13,19 @@ def main_menu():
         print("=" * 60)
         print()
         print("  [1] 🚀 TRANSAKSI CEPAT")
-        print("      1.1 Sewa Baru")
-        print("      1.2 Pengembalian")
+        print("      1.1 Sewa Alat Musik")
+        print("      1.2 Tampilkan Transaksi")
+        print("      1.3 Batalkan Transaksi")
+        print("      1.4 Pengembalian Alat Musik")
         print()
         print("  [2] 📋 MASTER DATA")
         print("      2.1 Kelola Pelanggan")
         print("      2.2 Kelola Alat Musik")
         print()
         print("  [3] 📊 LAPORAN & INFORMASI")
-        print("      3.1 Transaksi Aktif")
-        print("      3.2 Riwayat Transaksi")
-        print("      3.3 Laporan Pendapatan")
+        print("      3.1 Transaksi Belum Dibayar")
+        print("      3.2 Transaksi Sudah Lunas")
+        print("      3.3 Laporan Pendapatan Harian")
         print("      3.4 Alat Terpopuler")
         print()
         print("  [0] Keluar")
@@ -49,16 +52,22 @@ def menu_transaksi():
         print(" " * 15 + "MENU TRANSAKSI")
         print("=" * 60)
         print()
-        print("  [1] SEWA BARU")
-        print("  [2] PENGEMBALIAN")
+        print("  [1] SEWA ALAT MUSIK")
+        print("  [2] TAMPILKAN TRANSAKSI")
+        print("  [3] BATALKAN TRANSAKSI")
+        print("  [4] PENGEMBALIAN ALAT MUSIK")
         print("  [0] Kembali")
         print("=" * 60)
         
-        pilihan = input("\n👉 Pilih menu [0-2]: ").strip()
+        pilihan = input("\n👉 Pilih menu [0-4]: ").strip()
         
         if pilihan == "1":
-            peminjaman()
+            buat_transaksi_menu()
         elif pilihan == "2":
+            tampil_transaksi_menu()
+        elif pilihan == "3":
+            batalkan_transaksi_menu()
+        elif pilihan == "4":
             pengembalian_menu()
         elif pilihan == "0":
             break
