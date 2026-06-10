@@ -96,46 +96,38 @@ def hitung_denda(tanggal_pengembalian):
 
     return 0
     
-
-def update_tanggal_pengembalian(id_transaksi):
+def selesaikan_pengembalian(id_transaksi, denda, total_biaya, ids_alat):
     conn = get_db_connection()
     if conn is None:
-        return None
+        return None, "Koneksi database gagal."
 
-    cursor = conn.cursor()
+    try:
+        cursor = conn.cursor()
 
-    tanggal_kembali = datetime.now().date()
+        cursor.execute("START TRANSACTION")
 
-    cursor.execute("""
-        UPDATE Transaksi
-        SET tanggal_pengembalian = %s
-        WHERE id_transaksi = %s
-    """, (tanggal_kembali, id_transaksi))
+        # 1. Update denda dan total biaya transaksi
+        tanggal_kembali = datetime.now().date()
+        cursor.execute("""
+            UPDATE Transaksi
+            SET tanggal_pengembalian = %s, denda = %s, total_biaya = %s
+            WHERE id_transaksi = %s
+        """, (tanggal_kembali, denda, total_biaya, id_transaksi))
 
-    conn.commit()
+        # 2. Update status semua alat kembali tersedia
+        cursor.execute(f"""
+            UPDATE alat_musik SET status = %s
+            WHERE id_alat IN ({','.join(['%s'] * len(ids_alat))})
+        """, [True] + ids_alat)
 
-    cursor.close()
-    conn.close()
+        conn.commit()
+        cursor.close()
+        conn.close()
+        return True, None
 
-    return tanggal_kembali
+    except Exception as e:
+        conn.rollback()
+        cursor.close()
+        conn.close()
+        return None, str(e)
 
-def selesaikan_pengembalian(id_transaksi, denda, total_biaya):
-    conn = get_db_connection()
-    if conn is None:    
-        return None
-    
-    cursor = conn.cursor()
-
-    tanggal_kembali = datetime.now().date()
-
-    cursor.execute("""
-        UPDATE Transaksi
-        SET tanggal_pengembalian = %s, denda = %s, total_biaya = %s
-        WHERE id_transaksi = %s
-    """, (tanggal_kembali, denda, total_biaya, id_transaksi))
-
-    conn.commit()
-
-    cursor.close()
-    conn.close()
-    return True

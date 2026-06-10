@@ -1,10 +1,4 @@
-from UI.clear_screen import clear_screen
-from UI.pelanggan_ui import menu_kelola_pelanggan
-from UI.alat_musik_ui import menu_kelola_alat
-from UI.peminjaman_ui import *
-from UI.laporan_ui import menu_laporan
-from UI.pengembalian_ui import menu_pengembalian
-from Fungsi.pelanggan import *
+from L200250029 import *
 
 def main_menu():
     while True:
@@ -15,9 +9,8 @@ def main_menu():
         print()
         print("  [1] 🚀 TRANSAKSI CEPAT")
         print("      1.1 Sewa Alat Musik")
-        print("      1.2 Tampilkan Transaksi")
-        print("      1.3 Batalkan Transaksi")
-        print("      1.4 Pengembalian Alat Musik")
+        print("      1.2 Batalkan Transaksi")
+        print("      1.3 Pengembalian Alat Musik")
         print()
         print("  [2] 📋 MASTER DATA")
         print("      2.1 Kelola Pelanggan")
@@ -54,21 +47,18 @@ def menu_transaksi():
         print("=" * 60)
         print()
         print("  [1] SEWA ALAT MUSIK")
-        print("  [2] TAMPILKAN TRANSAKSI")
-        print("  [3] BATALKAN TRANSAKSI")
-        print("  [4] PENGEMBALIAN ALAT MUSIK")
+        print("  [2] BATALKAN TRANSAKSI")
+        print("  [3] PENGEMBALIAN ALAT MUSIK")
         print("  [0] Kembali")
         print("=" * 60)
         
-        pilihan = input("\n👉 Pilih menu [0-4]: ").strip()
+        pilihan = input("\n👉 Pilih menu [0-3]: ").strip()
         
         if pilihan == "1":
             buat_transaksi_menu()
         elif pilihan == "2":
-            tampil_transaksi_menu()
-        elif pilihan == "3":
             batalkan_transaksi_menu()
-        elif pilihan == "4":
+        elif pilihan == "3":
             menu_pengembalian()
         elif pilihan == "0":
             break

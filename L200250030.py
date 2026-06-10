@@ -21,9 +21,9 @@ def cari_pelanggan(keyword):
     like_keyword = f"%{keyword}%"
     sql = """
         SELECT * FROM pelanggan
-        WHERE id_pelanggan LIKE %s OR nama LIKE %s OR email LIKE %s
+        WHERE id_pelanggan LIKE %s OR nama LIKE %s
     """
-    cursor.execute(sql, (like_keyword, like_keyword, like_keyword))
+    cursor.execute(sql, (like_keyword, like_keyword))
     hasil = cursor.fetchall()
     cursor.close()
     conn.close()
@@ -109,14 +109,17 @@ def hapus_pelanggan(keyword):
     if conn is None:
         return None
 
-    cursor = conn.cursor()
-    sql = """
-        DELETE FROM pelanggan
-        WHERE id_pelanggan = %s
-    """
-    cursor.execute(sql, (keyword,))
-    conn.commit()
-    jumlah = cursor.rowcount
-    cursor.close()
-    conn.close()
-    return jumlah
+    try:
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM pelanggan WHERE id_pelanggan = %s", (keyword,))
+        conn.commit()
+        jumlah = cursor.rowcount
+        cursor.close()
+        return jumlah
+
+    except Exception:
+        conn.rollback()
+        return False     
+
+    finally:
+        conn.close()
